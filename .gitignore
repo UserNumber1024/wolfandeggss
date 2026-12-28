@@ -1,0 +1,12 @@
+__pycache__/
+.pytest_cache/
+*.py[cod]
+/.venv/
+/.runtime/
+/save.json
+/save.tmp
+/v3/save.json
+/v3/save.tmp
+
+/.webdeps/
+/.web-pilot/

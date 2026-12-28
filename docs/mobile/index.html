@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Четыре сезона · Сравнение графики</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:#0b1224;color:#eef3ff;font:16px system-ui}
+main{width:min(844px,100vw);padding:16px 0}
+h1{font-size:clamp(20px,4vw,30px);margin:0 12px 20px;letter-spacing:-.03em}
+nav,section{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:12px}
+div{display:flex;gap:3px}
+button{color:inherit;background:#203253;border:0;border-radius:8px;padding:12px clamp(8px,2vw,18px);font:600 14px system-ui;cursor:pointer}
+button[aria-pressed=true]{background:#ffd378;color:#192041}
+img{display:block;width:100%;height:auto;cursor:pointer}
+span{font-size:14px;color:#b8ccea}
+@media(orientation:landscape) and (max-height:500px){
+main{padding:0}h1,section{display:none}nav{margin:4px 8px}button{padding:7px 12px}
+img{max-height:calc(100dvh - 45px);object-fit:contain}}
+</style>
+<main>
+<h1>Четыре сезона · Сенсорное управление</h1>
+<nav><div id="seasons"><button>Весна</button><button>Лето</button><button>Осень</button><button>Зима</button></div>
+<div id="versions"><button>До</button><button>После</button></div></nav>
+<img width="844" height="390" alt="Игровой кадр">
+<section><span>Нажмите на кадр, чтобы переключить версию</span><span>Chrome · 844 × 390</span></section>
+</main>
+<script>
+const names=['spring','summer','autumn','winter'], shot=document.querySelector('img')
+let season=0,after=1
+const groups=['seasons','versions'].map(id=>[...document.getElementById(id).children])
+function show(){
+  groups.forEach((g,k)=>g.forEach((b,i)=>b.setAttribute('aria-pressed',i===[season,after][k])))
+  shot.src=names[season]+(after?'-after.png':'-before.png')
+  shot.alt=groups[0][season].textContent+' · '+groups[1][after].textContent
+}
+groups[0].forEach((b,i)=>b.onclick=()=>{season=i;show()})
+groups[1].forEach((b,i)=>b.onclick=()=>{after=i;show()})
+shot.onclick=()=>{after=1-after;show()}
+show()
+</script>
+</html>
